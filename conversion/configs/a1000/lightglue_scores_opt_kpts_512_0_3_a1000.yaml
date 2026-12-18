@@ -1,0 +1,77 @@
+calibration_method: kl
+device_engine: A1000B0
+enable_dsp_custom: false
+enable_static_dag: true
+inputs:
+- data_reader_method: npy_folder_data_reader
+  input_data_set_path: ./calibration_npys/lightglue_scores_opt_kpts_512_0_3/kpts0
+  name: kpts0
+  non_image_input: true
+- data_reader_method: npy_folder_data_reader
+  input_data_set_path: ./calibration_npys/lightglue_scores_opt_kpts_512_0_3/kpts1
+  name: kpts1
+  non_image_input: true
+- data_reader_method: npy_folder_data_reader
+  input_data_set_path: ./calibration_npys/lightglue_scores_opt_kpts_512_0_3/desc0
+  name: desc0
+  non_image_input: true
+- data_reader_method: npy_folder_data_reader
+  input_data_set_path: ./calibration_npys/lightglue_scores_opt_kpts_512_0_3/desc1
+  name: desc1
+  non_image_input: true
+- data_reader_method: npy_folder_data_reader
+  input_data_set_path: ./calibration_npys/lightglue_scores_opt_kpts_512_0_3/mask0
+  name: mask0
+  non_image_input: true
+- data_reader_method: npy_folder_data_reader
+  input_data_set_path: ./calibration_npys/lightglue_scores_opt_kpts_512_0_3/mask1
+  name: mask1
+  non_image_input: true
+- data_reader_method: npy_folder_data_reader
+  input_data_set_path: ./calibration_npys/lightglue_scores_opt_kpts_512_0_3/size0
+  name: size0
+  non_image_input: true
+- data_reader_method: npy_folder_data_reader
+  input_data_set_path: ./calibration_npys/lightglue_scores_opt_kpts_512_0_3/size1
+  name: size1
+  non_image_input: true
+
+accuracy_level: 1
+
+model_name: lightglue_scores_opt_kpts_512_0_3_a1000
+model_path: ./assets/lightglue/lightglue_scores_opt_kpts_512_0_3.onnx
+net_batch_size: 1
+priority_range: 100-700, 1100, 1300, 1500
+quantization_method: weight_perchannel_kl
+result_dir: ./output/lightglue_scores_opt_kpts_512_0_3_a1000
+resume_from_breakpoint: true
+save_output_level: 1
+size_limit: 50
+
+stage:
+- priority: 100
+  stage_name: pre_processing_stage
+- priority: 200
+  stage_name: graph_optimization_stage
+- priority: 250
+  stage_name: model_solidation_stage
+- priority: 300
+  stage_name: quantization_stage
+- priority: 400
+  stage_name: graph_partition_stage
+- priority: 500
+  memory_auto_management: True
+  stage_name: section_binding_stage
+- priority: 600
+  stage_name: code_generation_stage
+- priority: 700
+  stage_name: code_compilation_stage
+- continue_after_error: true
+  priority: 1100
+  stage_name: hardware_testing_stage
+- eval_all_tensors: true
+  eval_size_limit: 1
+  priority: 1300
+  stage_name: quantization_evaluation_stage
+- priority: 1500
+  stage_name: userland_stage
