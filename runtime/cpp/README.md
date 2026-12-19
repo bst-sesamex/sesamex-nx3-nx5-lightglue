@@ -23,14 +23,14 @@ For a custom C++ demo, deploy all four files together under `runtime/cpp/feature
 
 ## SDK Cross-Compilation
 Cross-compile inside the SDK Docker container for the target platform.
-- A1000
+- NX-3000-D08-M
 Use the `A1000 SDK` container:
 ```bash
 cd runtime/cpp
 source /opt/bstos/a1000b-jammy-arm64-sdk/environment-setup-sdk
 ./build.sh a1000
 ```
-- C1200
+- NX-5000-D16-M
 Use the `C1200 SDK` container:
 ```bash
 cd runtime/cpp
@@ -44,8 +44,8 @@ Build artifacts include:
 
 | File | Description |
 |------|-------------|
-| `../prebuild/lightglue-a1000` | AArch64 ELF executable for running on A1000 boards |
-| `../prebuild/lightglue-c1200` | AArch64 ELF executable for running on C1200 boards |
+| `../prebuild/lightglue-a1000` | AArch64 ELF executable for running on NX-3000-D08-M boards |
+| `../prebuild/lightglue-c1200` | AArch64 ELF executable for running on NX-5000-D16-M boards |
 
 > Always rebuild after switching runtime versions; headers must match the on-board runtime version.
 

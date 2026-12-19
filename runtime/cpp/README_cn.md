@@ -23,14 +23,14 @@ PYTHONPATH="$FEATURE_DIR${PYTHONPATH:+:$PYTHONPATH}" python3 runtime/cpp/tools/d
 
 ## SDK 交叉编译
 在对应平台的 SDK docker 内交叉编译。
-- A1000
+- NX-3000-D08-M
 使用 `A1000 SDK` 容器
 ```bash
 cd runtime/cpp
 source /opt/bstos/a1000b-jammy-arm64-sdk/environment-setup-sdk
 ./build.sh a1000
 ```
-- C1200
+- NX-5000-D16-M
 使用 `C1200 SDK` 容器
 ```bash
 cd runtime/cpp
@@ -44,8 +44,8 @@ source /opt/bstos/c1200-jammy-arm64-sdk/environment-setup-sdk
 
 | 文件 | 说明 |
 |------|------|
-| `../prebuild/lightglue-a1000` | AArch64 ELF 可执行文件，供 A1000 板端运行 |
-| `../prebuild/lightglue-c1200` | AArch64 ELF 可执行文件，供 C1200 板端运行 |
+| `../prebuild/lightglue-a1000` | AArch64 ELF 可执行文件，供 NX-3000-D08-M 板端运行 |
+| `../prebuild/lightglue-c1200` | AArch64 ELF 可执行文件，供 NX-5000-D16-M 板端运行 |
 
 > 切换 runtime 版本后必须重新编译，头文件与板端 runtime 版本必须一致。
 

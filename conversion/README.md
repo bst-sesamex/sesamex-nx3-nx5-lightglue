@@ -24,9 +24,9 @@ Prepare calibration data separately in the 8 directories specified in the YAML c
 Use the BSTNNX 8.3.1 example configuration. The ONNX model is located in assets/lightglue/; create `calibration_npys/lightglue_scores_opt_kpts_512_0_3/` and populate it with the corresponding `.npy` files, then run from the repository root:
 ```shell
 cd conversion
-# Kalos A1000
+# NX-3000-D08-M
 bstnnx_run --config configs/a1000/lightglue_scores_opt_kpts_512_0_3_a1000.yaml
-# Aura C1200
+# NX-5000-D16-M
 bstnnx_run --config configs/c1200/lightglue_scores_opt_kpts_512_0_3_c1200.yaml
 ```
 

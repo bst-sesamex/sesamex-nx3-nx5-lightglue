@@ -24,9 +24,9 @@
 使用 BSTNNX 8.3.1 示例配置。ONNX 已放在 assets/lightglue/；请自行创建 calibration_npys/lightglue_scores_opt_kpts_512_0_3/ 并放入相关 npy 文件, 从仓库根目录执行:
 ```shell
 cd conversion
-# Kalos A1000
+# NX-3000-D08-M
 bstnnx_run --config configs/a1000/lightglue_scores_opt_kpts_512_0_3_a1000.yaml
-# Aura C1200
+# NX-5000-D16-M
 bstnnx_run --config configs/c1200/lightglue_scores_opt_kpts_512_0_3_c1200.yaml
 ```
 
